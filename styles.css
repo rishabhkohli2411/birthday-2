@@ -1,0 +1,203 @@
+:root {
+    --bg: #0f0f14;
+    --fg: #e8e8ea;
+    --muted: #b8b8be;
+    --accent: #a07bff;
+    --accent-2: #ff7bd5;
+    --card: #181820;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --radius: 16px;
+  }
+  
+  * { box-sizing: border-box; }
+  
+  html, body {
+    height: 100%;
+  }
+  
+  body {
+    margin: 0;
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--fg);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(160,123,255,0.25), transparent 60%),
+      radial-gradient(800px 500px at 90% 10%, rgba(255,123,213,0.2), transparent 60%),
+      linear-gradient(180deg, #0c0c12, #12121a);
+  }
+  
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  
+  .title {
+    margin: 12px 0 6px;
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 56px);
+    letter-spacing: 0.5px;
+    text-align: center;
+    background: linear-gradient(90deg, #fff, #d6c7ff, #ffd1ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin: 0 0 24px;
+    font-weight: 300;
+  }
+  
+  .hero {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin-top: 8px;
+  }
+  
+  .countdown {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  
+  .countdown__unit {
+    min-width: 72px;
+    text-align: center;
+  }
+  
+  .countdown__value {
+    font-size: clamp(22px, 4.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  
+  .countdown__label {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .countdown__sep {
+    opacity: 0.5;
+    font-size: 22px;
+    user-select: none;
+  }
+  
+  .cta {
+    margin-top: 8px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f0f14;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(160,123,255,0.35), 0 6px 14px rgba(255,123,213,0.2);
+    transition: transform 0.15s ease, filter 0.2s ease;
+  }
+  
+  .cta:hover { transform: translateY(-1px); filter: brightness(1.02); }
+  .cta:active { transform: translateY(0); }
+  
+  .midnight-msg {
+    margin: 6px 0 0;
+    font-weight: 500;
+    color: #ffd1ee;
+  }
+  
+  .note {
+    margin-top: 36px;
+    display: grid;
+    justify-items: center;
+  }
+  
+  .card {
+    width: 100%;
+    max-width: 780px;
+    padding: 22px 22px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  
+  .card__title {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  
+  .card__body {
+    margin: 0;
+    line-height: 1.7;
+    color: #e5e5ea;
+  }
+  
+  .gallery {
+    margin-top: 36px;
+  }
+  
+  .section-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  
+  /* =========================================== */
+  /* Masonry gallery (no crop, mobile-first)     */
+  /* =========================================== */
+  
+  .grid {
+    column-count: 1;           /* phones: single column for big, readable photos */
+    column-gap: 14px;
+  }
+  
+  @media (min-width: 560px) {
+    .grid { column-count: 2; } /* small tablets */
+  }
+  
+  @media (min-width: 900px) {
+    .grid { column-count: 3; } /* desktop */
+  }
+  
+  .grid__item {
+    display: block;
+    margin: 0 0 14px;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    -moz-column-break-inside: avoid;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    box-shadow: var(--shadow);
+  }
+  
+  .grid__item img {
+    width: 100%;
+    height: auto;              /* keep natural aspect ratio; no cropping */
+    display: block;
+    transform: scale(1.0);
+    transition: transform 300ms ease, filter 300ms ease;
+  }
+  
+  .grid__item:hover img {
+    transform: scale(1.02);
+    filter: brightness(1.03);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .cta, .grid__item img { transition: none; }
+  }

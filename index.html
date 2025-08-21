@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Ayushi!</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1 id="heroTitle" class="title">Happy Birthday, Ayushi!</h1>
+      <p class="subtitle">Counting down to midnight on 22 Aug 2025</p>
+
+      <div class="countdown" aria-live="polite" aria-label="Countdown to midnight">
+        <div class="countdown__unit">
+          <div id="days" class="countdown__value">0</div>
+          <div class="countdown__label">Days</div>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <div id="hours" class="countdown__value">00</div>
+          <div class="countdown__label">Hours</div>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <div id="minutes" class="countdown__value">00</div>
+          <div class="countdown__label">Minutes</div>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <div id="seconds" class="countdown__value">00</div>
+          <div class="countdown__label">Seconds</div>
+        </div>
+      </div>
+
+      <button id="confettiBtn" class="cta" type="button" aria-label="Celebrate with confetti">
+        🎉 Happy Birthday!
+      </button>
+
+      <p id="midnightMsg" class="midnight-msg" hidden>It’s midnight — Happy Birthday! 🎂</p>
+    </section>
+
+    <section class="note">
+      <div class="card">
+        <h2 class="card__title">A little note</h2>
+        <p id="birthdayNote" class="card__body">
+          To the brightest light in our lives — may your year be full of laughter,
+          adventures, and every little joy you deserve. Thank you for being you. 💛
+        </p>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <h2 class="section-title">Memories</h2>
+      <div class="grid">
+        <figure class="grid__item">
+          <img src="./photo_1.jpeg" alt="Ayushi photo 1" loading="lazy" />
+        </figure>
+        <figure class="grid__item">
+          <img src="./photo_2.jpeg" alt="Ayushi photo 2" loading="lazy" />
+        </figure>
+        <figure class="grid__item">
+          <img src="./photo_3.jpeg" alt="Ayushi photo 3" loading="lazy" />
+        </figure>
+        <figure class="grid__item">
+          <img src="./photo_4.jpeg" alt="Ayushi photo 4" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confetti (small, reliable library) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
